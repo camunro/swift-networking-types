@@ -10,11 +10,21 @@
 //
 //===----------------------------------------------------------------------===//
 
-/// The number of leading prefix bits in an IPv6 address, inclusively between 0 and 128.
+// Freeze the validated UInt8 representation for library evolution.
+/// A validated number of leading bits in an IPv6 prefix.
 ///
-/// A prefix length describes a boundary within an address. It does not identify a network
-/// without the corresponding address bits. Zero includes the entire IPv6 address space;
-/// 128 identifies a single address when combined with those bits.
+/// The value is in `0...128` and specifies how many leading bits of an IPv6
+/// address form a prefix, as described in
+/// [RFC 4291, Section 2.3](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.3).
+///
+/// Use this type for prefix-length parameters and length bounds in IPv6 APIs.
+/// It validates the family-specific range and distinguishes these values from
+/// ``IPv4PrefixLength``. The failable initializers reject out-of-range values.
+///
+/// A prefix length does not contain address bits and cannot identify a network
+/// by itself. When combined with address bits, a prefix length of zero describes
+/// the entire IPv6 address space, and a length of 128 describes a single address.
+@frozen
 public struct IPv6PrefixLength: Sendable, Hashable, RawRepresentable {
     /// The validated prefix length, inclusively between 0 and 128.
     public let rawValue: UInt8
@@ -36,6 +46,9 @@ public struct IPv6PrefixLength: Sendable, Hashable, RawRepresentable {
     }
 
     /// The prefix length as an `Int`.
+    ///
+    /// Use this projection for shifts, counts, and other operations that take
+    /// Swift's default integer type.
     public var intValue: Int {
         Int(self.rawValue)
     }
@@ -43,11 +56,17 @@ public struct IPv6PrefixLength: Sendable, Hashable, RawRepresentable {
 
 extension IPv6PrefixLength {
     /// The prefix length zero, written `/0` in CIDR notation.
+    ///
+    /// No address bits are fixed by a prefix of this length, so it covers the
+    /// entire IPv6 address space.
     public static var zero: Self {
         Self(rawValue: 0)!
     }
 
     /// The maximum IPv6 prefix length, written `/128` in CIDR notation.
+    ///
+    /// All 128 address bits are fixed by a prefix of this length, so it identifies
+    /// a single address when combined with those bits.
     public static var maximum: Self {
         Self(rawValue: 128)!
     }

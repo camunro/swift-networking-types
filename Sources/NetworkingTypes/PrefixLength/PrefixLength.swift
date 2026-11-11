@@ -10,11 +10,27 @@
 //
 //===----------------------------------------------------------------------===//
 
+// Freeze the IPv4 and IPv6 case set while retaining family-specific values.
 /// A validated prefix length that retains its IPv4 or IPv6 family.
 ///
-/// The family is part of the value's identity: an IPv4 prefix length of 24 and an IPv6
-/// prefix length of 24 are distinct values. The numeric and decimal projections omit
-/// that family and cannot reconstruct the complete value on their own.
+/// Use this type when an API accepts prefix lengths from either address family.
+/// Each case contains a validated ``IPv4PrefixLength`` or ``IPv6PrefixLength``.
+/// The family is part of the value's identity: an IPv4 prefix length of 24 and
+/// an IPv6 prefix length of 24 are distinct values.
+///
+/// Prefix lengths are also useful as separately encoded length bounds. For example,
+/// a route origin authorization can include an optional `maxLength` field
+/// ([RFC 9582, Section 4.3.2.2](https://www.rfc-editor.org/rfc/rfc9582.html#section-4.3.2.2)).
+/// This type validates the family-specific range. The containing model must enforce
+/// relationships with other fields, such as `maxLength` being at least the associated
+/// prefix's length.
+///
+/// A prefix length does not contain address bits and cannot identify a network by
+/// itself. The ``rawValue``, ``intValue``, and ``description`` projections omit the
+/// family and cannot reconstruct the complete value on their own. Use ``ipv4`` or
+/// ``ipv6`` to extract a matching concrete type, or ``debugDescription`` to display
+/// the family with the length.
+@frozen
 public enum PrefixLength: Sendable, Hashable {
     /// An IPv4 prefix length, inclusively between 0 and 32.
     case v4(IPv4PrefixLength)
