@@ -10,7 +10,6 @@
 //
 //===----------------------------------------------------------------------===//
 
-// Freeze the validated UInt8 representation for library evolution.
 /// A validated number of leading bits in an IPv6 prefix.
 ///
 /// The value is in `0...128` and specifies how many leading bits of an IPv6
@@ -24,7 +23,6 @@
 /// A prefix length does not contain address bits and cannot identify a network
 /// by itself. When combined with address bits, a prefix length of zero describes
 /// the entire IPv6 address space, and a length of 128 describes a single address.
-@frozen
 public struct IPv6PrefixLength: Sendable, Hashable, RawRepresentable {
     /// The validated prefix length, inclusively between 0 and 128.
     public let rawValue: UInt8
