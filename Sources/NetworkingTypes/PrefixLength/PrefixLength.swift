@@ -30,6 +30,7 @@
 /// family and cannot reconstruct the complete value on their own. Use ``ipv4`` or
 /// ``ipv6`` to extract a matching concrete type, or ``debugDescription`` to display
 /// the family with the length.
+@available(anyAppleOS 26.0, *)
 @frozen
 public enum PrefixLength: Sendable, Hashable {
     /// An IPv4 prefix length, inclusively between 0 and 32.
@@ -76,6 +77,7 @@ public enum PrefixLength: Sendable, Hashable {
     }
 }
 
+@available(anyAppleOS 26.0, *)
 extension PrefixLength: CustomStringConvertible {
     /// Decimal text without a slash or leading zeros, omitting the address family.
     ///
@@ -86,14 +88,15 @@ extension PrefixLength: CustomStringConvertible {
     }
 }
 
+@available(anyAppleOS 26.0, *)
 extension PrefixLength: CustomDebugStringConvertible {
-    /// A representation that includes the family, such as `"PrefixLength.v4(24)"`.
+    /// A representation that includes the family, such as `"PrefixLength.v4(IPv4PrefixLength(24))"`.
     public var debugDescription: String {
         switch self {
         case .v4(let prefixLength):
-            return "PrefixLength.v4(\(prefixLength.rawValue))"
+            return "PrefixLength.v4(\(prefixLength.debugDescription))"
         case .v6(let prefixLength):
-            return "PrefixLength.v6(\(prefixLength.rawValue))"
+            return "PrefixLength.v6(\(prefixLength.debugDescription))"
         }
     }
 }

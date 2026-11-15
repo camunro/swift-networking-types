@@ -23,6 +23,7 @@
 /// A prefix length does not contain address bits and cannot identify a network
 /// by itself. When combined with address bits, a prefix length of zero describes
 /// the entire IPv4 address space, and a length of 32 describes a single address.
+@available(anyAppleOS 26.0, *)
 public struct IPv4PrefixLength: Sendable, Hashable, RawRepresentable {
     /// The validated prefix length, inclusively between 0 and 32.
     public let rawValue: UInt8
@@ -52,6 +53,7 @@ public struct IPv4PrefixLength: Sendable, Hashable, RawRepresentable {
     }
 }
 
+@available(anyAppleOS 26.0, *)
 extension IPv4PrefixLength {
     /// The prefix length zero, written `/0` in CIDR notation.
     ///
@@ -70,6 +72,7 @@ extension IPv4PrefixLength {
     }
 }
 
+@available(anyAppleOS 26.0, *)
 extension IPv4PrefixLength: Comparable {
     /// Orders shorter prefix lengths before longer prefix lengths.
     public static func < (lhs: Self, rhs: Self) -> Bool {
@@ -77,6 +80,7 @@ extension IPv4PrefixLength: Comparable {
     }
 }
 
+@available(anyAppleOS 26.0, *)
 extension IPv4PrefixLength: LosslessStringConvertible {
     /// Decimal text without a slash or leading zeros, such as `"24"`.
     public var description: String {
@@ -95,6 +99,7 @@ extension IPv4PrefixLength: LosslessStringConvertible {
     }
 }
 
+@available(anyAppleOS 26.0, *)
 extension IPv4PrefixLength: CustomDebugStringConvertible {
     /// A representation that includes the type, such as `"IPv4PrefixLength(24)"`.
     public var debugDescription: String {

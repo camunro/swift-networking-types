@@ -16,6 +16,7 @@ import Testing
 struct PrefixLengthTests {
     @Test
     func validatesEveryRawValue() throws {
+        guard #available(anyAppleOS 26.0, *) else { return }
         for rawValue in UInt8.min...UInt8.max {
             if rawValue <= 32 {
                 let prefixLength = try #require(IPv4PrefixLength(rawValue: rawValue))
@@ -39,6 +40,7 @@ struct PrefixLengthTests {
 
     @Test
     func acceptsEveryValidInteger() throws {
+        guard #available(anyAppleOS 26.0, *) else { return }
         for value in 0...32 {
             let prefixLength = try #require(IPv4PrefixLength(value))
             #expect(prefixLength.intValue == value)
@@ -53,6 +55,7 @@ struct PrefixLengthTests {
 
     @Test
     func rejectsOutOfRangeIntegersWithoutTrapping() {
+        guard #available(anyAppleOS 26.0, *) else { return }
         for value in [Int.min, -256, -1, 33, 64, 128, 129, 255, 256, Int.max] {
             #expect(IPv4PrefixLength(value) == nil, "IPv4: \(value)")
         }
@@ -63,6 +66,7 @@ struct PrefixLengthTests {
 
     @Test
     func roundTripsEveryValidDecimalLength() throws {
+        guard #available(anyAppleOS 26.0, *) else { return }
         for value in 0...32 {
             let text = String(value)
             let prefixLength = try #require(IPv4PrefixLength(text))
@@ -83,6 +87,7 @@ struct PrefixLengthTests {
 
     @Test
     func rejectsInvalidTextThroughConcreteAndProtocolInitializers() {
+        guard #available(anyAppleOS 26.0, *) else { return }
         for text in [
             "", "00", "000", "01", "024", "0128", "+0", "-0", "+24", "-1", " 24", "24 ",
             "\t24", "24\n", "2 4", "/24", "24/", "24/1", "24.0", "2e1", "0x18", "24a", "２４", "٢٤",
@@ -103,6 +108,7 @@ struct PrefixLengthTests {
 
     @Test
     func exposesFamilyConstants() {
+        guard #available(anyAppleOS 26.0, *) else { return }
         #expect(IPv4PrefixLength.zero.rawValue == 0)
         #expect(IPv4PrefixLength.zero == IPv4PrefixLength(0))
         #expect(IPv4PrefixLength.maximum.rawValue == 32)
@@ -115,6 +121,7 @@ struct PrefixLengthTests {
 
     @Test
     func ordersConcreteLengthsNumerically() throws {
+        guard #available(anyAppleOS 26.0, *) else { return }
         let ipv4 = try [32, 24, 0, 8, 16, 31].map { try #require(IPv4PrefixLength($0)) }
         #expect(ipv4.sorted().map(\.intValue) == [0, 8, 16, 24, 31, 32])
         #expect(IPv4PrefixLength.zero < IPv4PrefixLength.maximum)
@@ -130,6 +137,7 @@ struct PrefixLengthTests {
 
     @Test
     func concreteEqualityAndHashingPreserveLengthIdentity() throws {
+        guard #available(anyAppleOS 26.0, *) else { return }
         let ipv4 = try #require(IPv4PrefixLength(24))
         let equalIPv4 = try #require(IPv4PrefixLength("24"))
         #expect(ipv4 == equalIPv4)
@@ -147,6 +155,7 @@ struct PrefixLengthTests {
 
     @Test
     func enumProjectionsPreserveEveryLengthAndFamily() throws {
+        guard #available(anyAppleOS 26.0, *) else { return }
         for value in 0...32 {
             let concrete = try #require(IPv4PrefixLength(value))
             let prefixLength = PrefixLength.v4(concrete)
@@ -155,7 +164,7 @@ struct PrefixLengthTests {
             #expect(prefixLength.rawValue == concrete.rawValue)
             #expect(prefixLength.intValue == value)
             #expect(prefixLength.description == String(value))
-            #expect(prefixLength.debugDescription == "PrefixLength.v4(\(value))")
+            #expect(prefixLength.debugDescription == "PrefixLength.v4(IPv4PrefixLength(\(value)))")
         }
         for value in 0...128 {
             let concrete = try #require(IPv6PrefixLength(value))
@@ -165,12 +174,13 @@ struct PrefixLengthTests {
             #expect(prefixLength.rawValue == concrete.rawValue)
             #expect(prefixLength.intValue == value)
             #expect(prefixLength.description == String(value))
-            #expect(prefixLength.debugDescription == "PrefixLength.v6(\(value))")
+            #expect(prefixLength.debugDescription == "PrefixLength.v6(IPv6PrefixLength(\(value)))")
         }
     }
 
     @Test
     func enumEqualityAndHashingIncludeFamily() throws {
+        guard #available(anyAppleOS 26.0, *) else { return }
         let ipv4 = PrefixLength.v4(try #require(IPv4PrefixLength(24)))
         let equalIPv4 = PrefixLength.v4(try #require(IPv4PrefixLength("24")))
         let ipv6 = PrefixLength.v6(try #require(IPv6PrefixLength(24)))
@@ -199,6 +209,7 @@ struct PrefixLengthTests {
 
     @Test
     func concreteDebugDescriptionsIncludeType() throws {
+        guard #available(anyAppleOS 26.0, *) else { return }
         let ipv4 = try #require(IPv4PrefixLength(24))
         let ipv6 = try #require(IPv6PrefixLength(24))
         #expect(ipv4.debugDescription == "IPv4PrefixLength(24)")

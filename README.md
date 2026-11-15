@@ -2,6 +2,9 @@
 
 ## Prefix lengths
 
+The package requires Swift 6.4 or later. These prefix-length types require
+Apple OS 26 or later on Apple platforms.
+
 `IPv4PrefixLength` and `IPv6PrefixLength` represent validated lengths in `0...32`
 and `0...128`, respectively. Their failable initializers accept a `UInt8` raw value,
 an `Int`, or decimal text without a slash. Invalid values return `nil`.
@@ -9,11 +12,14 @@ an `Int`, or decimal text without a slash. Invalid values return `nil`.
 ```swift
 import NetworkingTypes
 
-if let ipv4 = IPv4PrefixLength(24), let ipv6 = IPv6PrefixLength("64") {
+if #available(anyAppleOS 26.0, *),
+    let ipv4 = IPv4PrefixLength(24),
+    let ipv6 = IPv6PrefixLength("64")
+{
     let lengths: [PrefixLength] = [.v4(ipv4), .v6(ipv6)]
     for length in lengths {
         print(length.debugDescription)
-        // PrefixLength.v4(24), then PrefixLength.v6(64)
+        // PrefixLength.v4(IPv4PrefixLength(24)), then PrefixLength.v6(IPv6PrefixLength(64))
     }
 }
 ```
