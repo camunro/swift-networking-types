@@ -10,7 +10,6 @@
 //
 //===----------------------------------------------------------------------===//
 
-// Freeze the IPv4 and IPv6 case set while retaining family-specific values.
 /// A validated prefix length that retains its IPv4 or IPv6 family.
 ///
 /// Use this type when an API accepts prefix lengths from either address family.
