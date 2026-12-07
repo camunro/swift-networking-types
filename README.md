@@ -26,7 +26,7 @@ if #available(anyAppleOS 26.0, *),
 
 Text uses unpadded ASCII decimal digits: `"0"`, `"24"`, and `"128"` are valid
 spellings when they fit the family. Signs, whitespace, leading zeros, and a slash
-are rejected. Both concrete types provide `.zero`, `.maximum`, and numeric ordering.
+are rejected. Both concrete types provide `.zero`, `.max`, and numeric ordering.
 
 `PrefixLength` preserves the family in its enum case and equality. Its `ipv4` and
 `ipv6` properties extract the matching concrete type. Its `rawValue`, `intValue`,

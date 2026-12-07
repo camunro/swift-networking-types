@@ -67,7 +67,7 @@ extension IPv4PrefixLength {
     ///
     /// All 32 address bits are fixed by a prefix of this length, so it identifies
     /// a single address when combined with those bits.
-    public static var maximum: Self {
+    public static var max: Self {
         Self(rawValue: 32)!
     }
 }

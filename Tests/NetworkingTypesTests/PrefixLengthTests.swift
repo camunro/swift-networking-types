@@ -111,12 +111,12 @@ struct PrefixLengthTests {
         guard #available(anyAppleOS 26.0, *) else { return }
         #expect(IPv4PrefixLength.zero.rawValue == 0)
         #expect(IPv4PrefixLength.zero == IPv4PrefixLength(0))
-        #expect(IPv4PrefixLength.maximum.rawValue == 32)
-        #expect(IPv4PrefixLength.maximum == IPv4PrefixLength(32))
+        #expect(IPv4PrefixLength.max.rawValue == 32)
+        #expect(IPv4PrefixLength.max == IPv4PrefixLength(32))
         #expect(IPv6PrefixLength.zero.rawValue == 0)
         #expect(IPv6PrefixLength.zero == IPv6PrefixLength(0))
-        #expect(IPv6PrefixLength.maximum.rawValue == 128)
-        #expect(IPv6PrefixLength.maximum == IPv6PrefixLength(128))
+        #expect(IPv6PrefixLength.max.rawValue == 128)
+        #expect(IPv6PrefixLength.max == IPv6PrefixLength(128))
     }
 
     @Test
@@ -124,15 +124,15 @@ struct PrefixLengthTests {
         guard #available(anyAppleOS 26.0, *) else { return }
         let ipv4 = try [32, 24, 0, 8, 16, 31].map { try #require(IPv4PrefixLength($0)) }
         #expect(ipv4.sorted().map(\.intValue) == [0, 8, 16, 24, 31, 32])
-        #expect(IPv4PrefixLength.zero < IPv4PrefixLength.maximum)
-        #expect(!(IPv4PrefixLength.maximum < IPv4PrefixLength.maximum))
-        #expect(IPv4PrefixLength.maximum <= IPv4PrefixLength.maximum)
+        #expect(IPv4PrefixLength.zero < IPv4PrefixLength.max)
+        #expect(!(IPv4PrefixLength.max < IPv4PrefixLength.max))
+        #expect(IPv4PrefixLength.max <= IPv4PrefixLength.max)
 
         let ipv6 = try [128, 64, 0, 32, 96, 127].map { try #require(IPv6PrefixLength($0)) }
         #expect(ipv6.sorted().map(\.intValue) == [0, 32, 64, 96, 127, 128])
-        #expect(IPv6PrefixLength.zero < IPv6PrefixLength.maximum)
-        #expect(!(IPv6PrefixLength.maximum < IPv6PrefixLength.maximum))
-        #expect(IPv6PrefixLength.maximum <= IPv6PrefixLength.maximum)
+        #expect(IPv6PrefixLength.zero < IPv6PrefixLength.max)
+        #expect(!(IPv6PrefixLength.max < IPv6PrefixLength.max))
+        #expect(IPv6PrefixLength.max <= IPv6PrefixLength.max)
     }
 
     @Test
@@ -141,15 +141,15 @@ struct PrefixLengthTests {
         let ipv4 = try #require(IPv4PrefixLength(24))
         let equalIPv4 = try #require(IPv4PrefixLength("24"))
         #expect(ipv4 == equalIPv4)
-        #expect(ipv4 != .maximum)
-        #expect(Set([ipv4, equalIPv4, .zero, .maximum]).count == 3)
+        #expect(ipv4 != .max)
+        #expect(Set([ipv4, equalIPv4, .zero, .max]).count == 3)
         #expect([ipv4: "IPv4 prefix"][equalIPv4] == "IPv4 prefix")
 
         let ipv6 = try #require(IPv6PrefixLength(64))
         let equalIPv6 = try #require(IPv6PrefixLength("64"))
         #expect(ipv6 == equalIPv6)
-        #expect(ipv6 != .maximum)
-        #expect(Set([ipv6, equalIPv6, .zero, .maximum]).count == 3)
+        #expect(ipv6 != .max)
+        #expect(Set([ipv6, equalIPv6, .zero, .max]).count == 3)
         #expect([ipv6: "IPv6 prefix"][equalIPv6] == "IPv6 prefix")
     }
 
@@ -215,9 +215,9 @@ struct PrefixLengthTests {
         #expect(ipv4.debugDescription == "IPv4PrefixLength(24)")
         #expect(ipv6.debugDescription == "IPv6PrefixLength(24)")
         #expect(IPv4PrefixLength.zero.debugDescription == "IPv4PrefixLength(0)")
-        #expect(IPv4PrefixLength.maximum.debugDescription == "IPv4PrefixLength(32)")
+        #expect(IPv4PrefixLength.max.debugDescription == "IPv4PrefixLength(32)")
         #expect(IPv6PrefixLength.zero.debugDescription == "IPv6PrefixLength(0)")
-        #expect(IPv6PrefixLength.maximum.debugDescription == "IPv6PrefixLength(128)")
+        #expect(IPv6PrefixLength.max.debugDescription == "IPv6PrefixLength(128)")
     }
 
     private func rawRoundTrip<Value: RawRepresentable>(_ value: Value) -> Value? {
