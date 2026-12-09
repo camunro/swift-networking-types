@@ -22,3 +22,9 @@ jobs:
       linux_command: |
         Debug-Test: swift test -Xswiftc -require-explicit-sendable
         Release-Build: swift build -c release
+
+  benchmarks:
+    name: Benchmarks
+    uses: swiftlang/github-workflows/.github/workflows/benchmarks.yml@22e1c5a4ac095eda6fbdec32d0775abee2b2ab04  # main, for https://github.com/swiftlang/github-workflows/pull/362
+    with:
+      benchmark_package_paths: '["Benchmarks"]'
