@@ -31,4 +31,8 @@ let benchmarks: @Sendable () -> Void = {
             }
         }
     }
+
+    if #available(anyAppleOS 26.0, *) {
+        registerPrefixLengthBenchmarks()
+    }
 }
