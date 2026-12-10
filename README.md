@@ -1,34 +1,63 @@
-# swift-networking-types
+# Swift Networking Types
 
-## Prefix lengths
+Swift Networking Types is a Swift package of common value types for networking code, such as IP addresses and port numbers.
 
-The package requires Swift 6.4 or later. These prefix-length types require
-Apple OS 26 or later on Apple platforms.
+> [!IMPORTANT]
+> This package is under active development and has not yet reached a 1.0.0.
+## Getting Started
 
-`IPv4PrefixLength` and `IPv6PrefixLength` represent validated lengths in `0...32`
-and `0...128`, respectively. Their failable initializers accept a `UInt8` raw value,
-an `Int`, or decimal text without a slash. Invalid values return `nil`.
+### Prerequisites
+
+`swift-networking-types` requires Swift 6.4 or newer.
+
+### Adding the Package
+
+Add `swift-networking-types` as a dependency in your `Package.swift`, and add the `NetworkingTypes` product to the targets that use it:
+
+```swift
+// swift-tools-version: 6.4
+import PackageDescription
+
+let package = Package(
+    name: "MyPackage",
+    dependencies: [
+        .package(
+            url: "https://github.com/swiftlang/swift-networking-types.git",
+            .upToNextMinor(from: "0.1.0")
+        )
+    ],
+    targets: [
+        .target(
+            name: "MyTarget",
+            dependencies: [
+                .product(name: "NetworkingTypes", package: "swift-networking-types")
+            ]
+        )
+    ]
+)
+```
+
+### Usage
 
 ```swift
 import NetworkingTypes
 
-if #available(anyAppleOS 26.0, *),
-    let ipv4 = IPv4PrefixLength(24),
-    let ipv6 = IPv6PrefixLength("64")
-{
-    let lengths: [PrefixLength] = [.v4(ipv4), .v6(ipv6)]
-    for length in lengths {
-        print(length.debugDescription)
-        // PrefixLength.v4(IPv4PrefixLength(24)), then PrefixLength.v6(IPv6PrefixLength(64))
-    }
-}
+let address = IPAddress("2001:db8::1")
+let port: Port = 443
 ```
 
-Text uses unpadded ASCII decimal digits: `"0"`, `"24"`, and `"128"` are valid
-spellings when they fit the family. Signs, whitespace, leading zeros, and a slash
-are rejected. Both concrete types provide `.zero`, `.max`, and numeric ordering.
+### Building and Testing
 
-`PrefixLength` preserves the family in its enum case and equality. Its `ipv4` and
-`ipv6` properties extract the matching concrete type. Its `rawValue`, `intValue`,
-and `description` properties omit the family; `debugDescription` includes it.
-The enum has no family-guessing initializer or cross-family ordering.
+Build the package with `swift build`, and run its tests with `swift test`.
+
+## Versioning
+
+While the package is at `0.x.x`, its API may change. Adopt it with `.upToNextMinor(from:)`; breaking changes will be accompanied by a minor version bump during this period.
+
+## Contributing
+
+Contributions to Swift are welcomed and encouraged! Please see the [Contributing guide](https://www.swift.org/contributing/) and the [Swift Code of Conduct](https://www.swift.org/code-of-conduct/).
+
+Bug reports and feature requests are tracked with [GitHub Issues](https://github.com/swiftlang/swift-networking-types/issues).
+
+Questions and discussion are welcome in the Networking category of the [Swift Forums](https://forums.swift.org/).

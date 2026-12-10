@@ -1,0 +1,4 @@
+/.build
+/Packages
+/Package.resolved
+/.benchmarkBaselines
